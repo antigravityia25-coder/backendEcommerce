@@ -10,9 +10,12 @@ const seedData = async () => {
         console.log('Insertando datos de prueba...');
 
         // Usuarios
+        const adminEmail = process.env.ADMIN_EMAIL || 'admin@ecommerce.com';
+        const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+        
         const admin = await User.create({
-            email: 'admin@ecommerce.com',
-            password: 'admin123',
+            email: adminEmail,
+            password: adminPassword,
             firstName: 'Admin',
             lastName: 'Sistema',
             role: 'admin'
@@ -195,8 +198,8 @@ const seedData = async () => {
         console.log('\nCredenciales de acceso:');
         console.log('─────────────────────────────────────');
         console.log('Admin:');
-        console.log('  Email: admin@ecommerce.com');
-        console.log('  Password: admin123');
+        console.log(`  Email: ${adminEmail}`);
+        console.log('  Password: [PROTECTED] (Check .env or default)');
         console.log('\nCliente:');
         console.log('  Email: cliente@example.com');
         console.log('  Password: cliente123');
